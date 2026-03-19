@@ -1,23 +1,20 @@
-# GitNexus
-⚠️ Important Notice:** GitNexus has NO official cryptocurrency, token, or coin. Any token/coin using the GitNexus name on Pump.fun or any other platform is **not affiliated with, endorsed by, or created by** this project or its maintainers. Do not purchase any cryptocurrency claiming association with GitNexus.
+# GitNexus (VB Support Fork)
+
+⚠️ **This is a fork** adding VB.NET, VBScript, and VB6 support to GitNexus. Original: [abhigyanpatwari/GitNexus](https://github.com/abhigyanpatwari/GitNexus)
 
 <div align="center">
 
-  <a href="https://trendshift.io/repositories/19809" target="_blank">
-    <img src="https://trendshift.io/api/badge/repositories/19809" alt="abhigyanpatwari%2FGitNexus | Trendshift" style="width: 250px; height: 55px;" width="250" height="55"/>
-  </a>
+  <h2>GitNexus — Now with Visual Basic Support!</h2>
 
-  <h2>Join the official Discord to discuss ideas, issues etc!</h2>
-
-  <a href="https://discord.gg/AAsRVT6fGb">
-    <img src="https://img.shields.io/discord/1477255801545429032?color=5865F2&logo=discord&logoColor=white" alt="Discord"/>
-  </a>
   <a href="https://www.npmjs.com/package/gitnexus">
     <img src="https://img.shields.io/npm/v/gitnexus.svg" alt="npm version"/>
   </a>
   <a href="https://polyformproject.org/licenses/noncommercial/1.0.0/">
     <img src="https://img.shields.io/badge/License-PolyForm%20Noncommercial-blue.svg" alt="License: PolyForm Noncommercial"/>
   </a>
+  <img src="https://img.shields.io/badge/VB.NET-Supported-green.svg" alt="VB.NET Supported"/>
+  <img src="https://img.shields.io/badge/VBScript-Supported-green.svg" alt="VBScript Supported"/>
+  <img src="https://img.shields.io/badge/VB6-Supported-green.svg" alt="VB6 Supported"/>
 
 </div>
 
@@ -351,8 +348,54 @@ GitNexus builds a complete knowledge graph of your codebase through a multi-phas
 | Swift | — | — | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ |
 | C | — | — | ✓ | — | ✓ | ✓ | — | ✓ | ✓ |
 | C++ | — | — | ✓ | ✓ | ✓ | ✓ | — | ✓ | ✓ |
+| **VB.NET** | ✓ | — | ✓ | ✓ | ✓ | ✓ | ✓ | — | ✓ |
+| **VBScript** | ✓ | — | ✓ | — | — | — | — | — | ✓ |
+| **VB6** | — | — | ✓ | — | — | — | — | — | ✓ |
 
 **Imports** — cross-file import resolution · **Named Bindings** — `import { X as Y }` / re-export tracking · **Exports** — public/exported symbol detection · **Heritage** — class inheritance, interfaces, mixins · **Type Annotations** — explicit type extraction for receiver resolution · **Constructor Inference** — infer receiver type from constructor calls (`self`/`this` resolution included for all languages) · **Config** — language toolchain config parsing (tsconfig, go.mod, etc.) · **Frameworks** — AST-based framework pattern detection · **Entry Points** — entry point scoring heuristics
+
+---
+
+## 🆕 VB Support (This Fork)
+
+This fork adds **Visual Basic** language support to GitNexus, enabling code intelligence for:
+
+- **VB.NET** — Full support including imports resolution via `.vbproj` files, type annotations, heritage, and constructor inference
+- **VBScript** — File detection and basic symbol extraction for `.vbs` files
+- **VB6** — Legacy Visual Basic 6 file detection for `.frm`, `.bas`, `.cls` files
+
+### What's Supported
+
+| Feature | VB.NET | VBScript | VB6 |
+|---------|--------|----------|-----|
+| File Detection | ✓ | ✓ | ✓ |
+| Import Resolution | ✓ (via `.vbproj`) | — | — |
+| Type Annotations | ✓ | — | — |
+| Heritage/Inheritance | ✓ | — | — |
+| Constructor Inference | ✓ | — | — |
+| For Each Loop Binding | ✓ | — | — |
+
+### File Extensions
+
+- `.vb` — VB.NET source files
+- `.vbs` — VBScript files
+- `.frm` — VB6 form files
+- `.bas` — VB6 module files
+- `.cls` — VB6 class files
+
+### VB.NET Project Configuration
+
+VB.NET projects are auto-detected by scanning for `.vbproj` files. The parser extracts:
+- `RootNamespace` from the project file
+- Project directory structure for import resolution
+
+### Known Limitations
+
+1. **Shared Parser**: All three VB variants use the same tree-sitter parser (`tree-sitter-vb-dotnet`), which is optimized for VB.NET syntax. VBScript and VB6 parsing may have limited accuracy for older syntax patterns.
+
+2. **VBScript/VB6 Features**: Basic file detection and symbol extraction work, but advanced features like type resolution and heritage tracking are limited compared to VB.NET.
+
+3. **Web UI**: VB support is available in the CLI. The web UI may require manual WASM file inclusion for tree-sitter-vb-dotnet.
 
 ---
 
